@@ -449,7 +449,7 @@ bool EXISDStorage::sendCommand(EXI::Device &device, u8 command, u32 argument) {
 }
 
 bool EXISDStorage::recvR1(EXI::Device &device, u8 &r1) {
-    for (u32 i = 0; i < 8; i++) {
+    for (u32 i = 0; i < 16; i++) {
         Array<u8, 1> buffer;
         if (!device.immRead(buffer.values(), buffer.count())) {
             return false;
