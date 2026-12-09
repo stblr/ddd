@@ -211,6 +211,7 @@ void Channel::RunApploader(Context *context) {
             context->hasVirtualDI = true;
             return;
         }
+        Clock::WaitMilliseconds(1000);
         if (DI::ReadDiscID()) {
             const char *gameID = DiscID::Get().gameID;
             if (DiscID::IsValid()) {
@@ -223,7 +224,7 @@ void Channel::RunApploader(Context *context) {
                 ERROR("This is not Mario Kart: Double Dash!! (game id %.4s).", gameID);
             }
             while (DI::ReadDiscID()) {
-                Clock::WaitMilliseconds(100);
+                Clock::WaitMilliseconds(1000);
                 if (RunApploaderFromVirtualDI()) {
                     context->hasVirtualDI = true;
                     return;
@@ -243,7 +244,7 @@ void Channel::RunApploader(Context *context) {
                     WARN("Please insert a Mario Kart: Double Dash!! disc.");
                 }
                 while (!DI::IsInserted()) {
-                    Clock::WaitMilliseconds(100);
+                    Clock::WaitMilliseconds(1000);
                     if (RunApploaderFromVirtualDI()) {
                         context->hasVirtualDI = true;
                         return;
@@ -263,21 +264,27 @@ bool Channel::RunApploaderFromVirtualDI() {
 
 bool Channel::RunApploaderFromVirtualDI(bool enableEXISD, bool enableUSB, bool enableWiiSD) {
     if (enableEXISD) {
+        INFO("EXI SD 0");
         EXISDStorage exiSDStorage0(0);
+        INFO("EXI SD 1");
         EXISDStorage exiSDStorage1(1);
+        INFO("EXI SD 2");
         EXISDStorage exiSDStorage2(2);
+        INFO("EXI SD 3");
         EXISDStorage exiSDStorage3(3);
 
         return RunApploaderFromVirtualDI(false, enableUSB, enableWiiSD);
     }
 
     if (enableUSB) {
+        INFO("USB");
         USB::Handle usbHandle;
 
         return RunApploaderFromVirtualDI(enableEXISD, false, enableWiiSD);
     }
 
     if (enableWiiSD) {
+        INFO("Wii SD");
         WiiSDStorage wiiSDStorage;
 
         return RunApploaderFromVirtualDI(enableEXISD, enableUSB, false);

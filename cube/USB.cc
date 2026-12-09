@@ -93,7 +93,7 @@ bool USB::Resource::getVersion(u32 &version) {
     memset(m_buffer, 0, 0x20);
     s32 result = ioctl(Ioctl::GetVersion, nullptr, 0, m_buffer, 0x20);
     if (result < 0) {
-        DEBUG("Failed to get version with error %d", result);
+        INFO("Failed to get version with error %d", result);
         return false;
     }
     version = Bytes::ReadBE<u32>(m_buffer, 0x0);
@@ -121,7 +121,7 @@ bool USB::Resource::suspend(u32 id) {
     Bytes::WriteBE<u32>(m_buffer, 0x8, 0);
     s32 result = ioctl(Ioctl::SuspendResume, m_buffer, 0x20, nullptr, 0);
     if (result < 0) {
-        DEBUG("Failed to suspend device %u with error %d", id, result);
+        INFO("Failed to suspend device %u with error %d", id, result);
     }
     return result >= 0;
 }
@@ -132,7 +132,7 @@ bool USB::Resource::resume(u32 id) {
     Bytes::WriteBE<u32>(m_buffer, 0x8, 1);
     s32 result = ioctl(Ioctl::SuspendResume, m_buffer, 0x20, nullptr, 0);
     if (result < 0) {
-        DEBUG("Failed to resume device %u with error %d", id, result);
+        INFO("Failed to resume device %u with error %d", id, result);
     }
     return result >= 0;
 }
@@ -172,7 +172,7 @@ bool USB::VENResource::getDeviceInfo(u32 id, u8 alternateSetting, DeviceInfo &de
     Bytes::WriteBE<u32>(m_buffer, 0x8, alternateSetting);
     s32 result = ioctl(Ioctl::GetDeviceInfo, m_buffer, 0x20, m_buffer + 0x20, 0xc0);
     if (result < 0) {
-        DEBUG("Failed to get device info for device %u and alternate setting %u with error %d", id,
+        INFO("Failed to get device info for device %u and alternate setting %u with error %d", id,
                 alternateSetting, result);
         return false;
     }
@@ -186,7 +186,7 @@ bool USB::VENResource::setAlternateSetting(u32 id, u8 alternateSetting) {
     Bytes::WriteBE<u8>(m_buffer, 0x8, alternateSetting);
     s32 result = ioctl(Ioctl::SetAlternateSetting, m_buffer, 0x20, nullptr, 0);
     if (result < 0) {
-        DEBUG("Failed to set alternate setting %u for device %u with error %d", alternateSetting,
+        INFO("Failed to set alternate setting %u for device %u with error %d", alternateSetting,
                 id, result);
     }
     return result >= 0;
@@ -275,7 +275,7 @@ bool USB::HIDResource::getDeviceInfo(u32 id, u8 alternateSetting, DeviceInfo &de
     Bytes::WriteBE<u32>(m_buffer, 0x8, alternateSetting);
     s32 result = ioctl(Ioctl::GetDeviceInfo, m_buffer, 0x20, m_buffer + 0x20, 0x60);
     if (result < 0) {
-        DEBUG("Failed to get device info for device %u and alternate setting %u with error %d", id,
+        INFO("Failed to get device info for device %u and alternate setting %u with error %d", id,
                 alternateSetting, result);
         return false;
     }
@@ -329,12 +329,12 @@ bool USB::HIDResource::bulkTransfer(u32 /* id */, Transfer * /* transfer */, voi
 void USB::PrintDeviceEntries(u32 deviceEntryCount,
         const Array<Resource::DeviceEntry, 0x20> &deviceEntries) {
     for (u32 i = 0; i < deviceEntryCount; i++) {
-        DEBUG("DeviceEntry(%x):", i);
-        DEBUG("    id: %x", deviceEntries[i].id);
-        DEBUG("    vendorId: %x", deviceEntries[i].vendorId);
-        DEBUG("    productId: %x", deviceEntries[i].productId);
-        DEBUG("    interfaceNumber: %x", deviceEntries[i].interfaceNumber);
-        DEBUG("    alternateSettingCount: %x", deviceEntries[i].alternateSettingCount);
+        INFO("DeviceEntry(%x):", i);
+        INFO("    id: %x", deviceEntries[i].id);
+        INFO("    vendorId: %x", deviceEntries[i].vendorId);
+        INFO("    productId: %x", deviceEntries[i].productId);
+        INFO("    interfaceNumber: %x", deviceEntries[i].interfaceNumber);
+        INFO("    alternateSettingCount: %x", deviceEntries[i].alternateSettingCount);
     }
 }
 

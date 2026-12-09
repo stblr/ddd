@@ -100,35 +100,35 @@ bool WiiSDStorage::transfer(bool isWrite, u32 firstSector, u32 sectorCount, void
 
 void WiiSDStorage::pollAdd() {
     if (!resetCard()) {
-        DEBUG("Failed to reset card");
+        INFO("Failed to reset card");
         return;
     }
 
     Status status;
     if (!getStatus(status)) {
-        DEBUG("Failed to get status");
+        INFO("Failed to get status");
         return;
     }
 
     if (!status.wasAdded) {
-        DEBUG("No card inserted");
+        INFO("No card inserted");
         return;
     }
 
     if (!status.isMemory) {
-        DEBUG("Not a memory card");
+        INFO("Not a memory card");
         return;
     }
 
     m_isSDHC = status.isSDHC;
 
     if (!enable4BitBus()) {
-        DEBUG("Failed to enable 4-bit bus");
+        INFO("Failed to enable 4-bit bus");
         return;
     }
 
     if (!setClock(1)) {
-        DEBUG("Failed to set clock");
+        INFO("Failed to set clock");
         return;
     }
 
@@ -197,7 +197,7 @@ bool WiiSDStorage::writeHCR(u8 reg, u8 size, const void *val) {
     memcpy(regOp.val + 0x4 - size, val, size);
 
     if (ioctl(Ioctl::WriteHCR, &regOp, sizeof(regOp), nullptr, 0) < 0) {
-        DEBUG("Failed to write to host controller register 0x%x", reg);
+        INFO("Failed to write to host controller register 0x%x", reg);
         return false;
     }
 
@@ -215,7 +215,7 @@ bool WiiSDStorage::readHCR(u8 reg, u8 size, void *val) {
     alignas(0x20) u8 out[4];
 
     if (ioctl(Ioctl::ReadHCR, &regOp, sizeof(regOp), &out, sizeof(out)) < 0) {
-        DEBUG("Failed to read host controller register 0x%x", reg);
+        INFO("Failed to read host controller register 0x%x", reg);
         return false;
     }
 
@@ -227,11 +227,11 @@ bool WiiSDStorage::resetCard() {
     alignas(0x20) u32 out;
 
     if (ioctl(Ioctl::ResetCard, nullptr, 0, &out, sizeof(out)) < 0) {
-        DEBUG("Failed to reset interface");
+        INFO("Failed to reset interface");
         return false;
     }
 
-    DEBUG("Successfully reset interface");
+    INFO("Successfully reset interface");
     m_rca = out >> 16;
     return true;
 }
@@ -240,7 +240,7 @@ bool WiiSDStorage::setClock(u32 clock) {
     alignas(0x20) u32 in = clock;
 
     if (ioctl(Ioctl::SetClock, &in, sizeof(in), nullptr, 0) < 0) {
-        DEBUG("Failed to set clock");
+        INFO("Failed to set clock");
         return false;
     }
 
@@ -272,14 +272,14 @@ bool WiiSDStorage::sendCommand(u32 command, u32 commandType, u32 responseType, u
         pairs[2].size = sizeof(out);
         if (ioctlv(Ioctlv::SendCommand, 2, 1, pairs) < 0) {
             if (command != Command::Select) {
-                DEBUG("Failed to send command 0x%x", command);
+                INFO("Failed to send command 0x%x", command);
             }
             return false;
         }
     } else {
         if (ioctl(Ioctl::SendCommand, &request, sizeof(request), &out, sizeof(out)) < 0) {
             if (command != Command::Select) {
-                DEBUG("Failed to send command 0x%x", command);
+                INFO("Failed to send command 0x%x", command);
             }
             return false;
         }
@@ -295,11 +295,11 @@ bool WiiSDStorage::getStatus(Status &status) {
     alignas(0x20) u32 out;
 
     if (ioctl(Ioctl::GetStatus, nullptr, 0, &out, sizeof(out)) < 0) {
-        DEBUG("Failed to get status");
+        INFO("Failed to get status");
         return false;
     }
 
-    DEBUG("Got status 0x%x", out);
+    INFO("Got status 0x%x", out);
     memcpy(&status, &out, sizeof(out));
     return true;
 }

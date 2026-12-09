@@ -28,7 +28,7 @@ void USBStorage::onRemove(USB::Device *device) {
     assert(device == m_device);
     FATStorage::remove();
     m_device = nullptr;
-    DEBUG("Removed device %p", device);
+    INFO("Removed device %p", device);
 
     // This is an empirical workaround to prevent the first TEST UNIT READY command from hanging
     // during the second initialization on some devices.
@@ -89,24 +89,24 @@ bool USBStorage::onAdd(const USB::DeviceInfo *deviceInfo, USB::Device *device) {
     if (!getLunCount(device, lunCount)) {
         return false;
     }
-    DEBUG("Device has %u logical unit(s)", lunCount);
+    INFO("Device has %u logical unit(s)", lunCount);
 
     if (!findLun(device, lunCount, m_lun)) {
         return false;
     }
-    DEBUG("Using logical unit %u", m_lun);
+    INFO("Using logical unit %u", m_lun);
 
     if (!readCapacity(device, m_lun, m_blockSize)) {
         return false;
     }
-    DEBUG("Block size: %u bytes", m_blockSize);
+    INFO("Block size: %u bytes", m_blockSize);
 
     m_device = device;
     if (!FATStorage::add()) {
         m_device = nullptr;
         return false;
     }
-    DEBUG("Added device %p", device);
+    INFO("Added device %p", device);
     return true;
 }
 
@@ -229,7 +229,7 @@ bool USBStorage::requestSense(USB::Device *device, u8 lun) {
         return false;
     }
 
-    DEBUG("Sense key: %x", Bytes::ReadBE<u8>(response.values(), 0x2) & 0xf);
+    INFO("Sense key: %x", Bytes::ReadBE<u8>(response.values(), 0x2) & 0xf);
     return true;
 }
 
