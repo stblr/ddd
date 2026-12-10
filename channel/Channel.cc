@@ -264,13 +264,13 @@ bool Channel::RunApploaderFromVirtualDI() {
 
 bool Channel::RunApploaderFromVirtualDI(bool enableEXISD, bool enableUSB, bool enableWiiSD) {
     if (enableEXISD) {
-        INFO("EXI SD 0");
+        INFO("Slot A");
         EXISDStorage exiSDStorage0(0);
-        INFO("EXI SD 1");
+        INFO("Slot B");
         EXISDStorage exiSDStorage1(1);
-        INFO("EXI SD 2");
+        INFO("SP1");
         EXISDStorage exiSDStorage2(2);
-        INFO("EXI SD 3");
+        INFO("SP2");
         EXISDStorage exiSDStorage3(3);
 
         return RunApploaderFromVirtualDI(false, enableUSB, enableWiiSD);
