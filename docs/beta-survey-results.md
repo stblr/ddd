@@ -1,16 +1,23 @@
-# Beta Survey Results
+# Beta survey results
+
+## Participants
+
+```mermaid
+pie showData title Have you played Double Dash Deluxe?
+    "Yes" : 55
+    "No" : 1
+    "Not yet" : 2
+```
 
 ## Features
 
 ```mermaid
-xychart horizontal
-    title "What planned feature(s) are you most looking forward to?"
-    x-axis [
-        "Battle mode",
-    ]
-    y-axis [
-        2,
-    ]
+pie showData title What planned feature(s) are you most looking forward to?
+    "Battle mode" : 15
+    "MMR" : 12
+    "Music volume setting" : 2
+    "Sound effect replacement" : 2
+    "Other" : 17
 ```
 
 ## Z-tech
@@ -90,4 +97,22 @@ pie showData title If a setting is possible, what do you think should happen to 
     "A setting, off by default" : 26
     "Always off": 2
     "Other": 2
+```
+
+## Long room codes
+
+```mermaid
+pie showData title Do you think long room codes are a useful feature?
+    "Yes" : 19
+    "No" : 24
+    "Other": 6
+```
+
+## Custom tracks
+
+```mermaid
+pie showData title Do you think DDD should ship with a set of custom tracks?
+    "Yes" : 38
+    "No" : 13
+    "Other": 4
 ```
