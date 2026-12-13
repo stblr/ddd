@@ -1,5 +1,18 @@
 # Beta Survey Results
 
+## Features
+
+```mermaid
+xychart horizontal
+    title "What planned feature(s) are you most looking forward to?"
+    x-axis [
+        "Battle mode",
+    ]
+    y-axis [
+        2,
+    ]
+```
+
 ## Z-tech
 
 ```mermaid
