@@ -27,7 +27,7 @@ pie showData title Do you think Z-tech should be enabled in worldwide rooms?
     "Yes" : 3
     "No" : 43
     "I don't know what Z-tech is" : 5
-    "Other": 3
+    "Other" : 3
 ```
 
 ```mermaid
@@ -35,15 +35,15 @@ pie showData title If a setting is not possible, do you think Z-tech should be e
     "Yes" : 28
     "No" : 21
     "I don't know what Z-tech is" : 3
-    "Other": 3
+    "Other" : 3
 ```
 
 ```mermaid
 pie showData title If a setting is possible, what do you think should happen to Z-tech in personal rooms?
-    "Always on": 1
+    "Always on" : 1
     "A setting, on by default" : 13
     "A setting, off by default" : 35
-    "Always off": 4
+    "Always off" : 4
     "I don't know what Z-tech is" : 2
 ```
 
@@ -55,23 +55,23 @@ pie showData title If a setting is possible, what do you think should happen to 
 pie showData title Do you think [the Waluigi Stadium respawn shortcut] should be enabled in worldwide rooms?
     "Yes" : 28
     "No" : 25
-    "Other": 4
+    "Other" : 4
 ```
 
 ```mermaid
 pie showData title If a setting is not possible, do you think [the Waluigi Stadium respawn shortcut] should be enabled in personal rooms?
     "Yes" : 41
     "No" : 15
-    "Other": 1
+    "Other" : 1
 ```
 
 ```mermaid
 pie showData title If a setting is possible, what do you think should happen to [the Waluigi Stadium respawn shortcut] in personal rooms?
-    "Always on": 8
+    "Always on" : 8
     "A setting, on by default" : 20
     "A setting, off by default" : 25
-    "Always off": 2
-    "Other": 2
+    "Always off" : 2
+    "Other" : 2
 ```
 
 ### Bowser's Castle
@@ -80,23 +80,50 @@ pie showData title If a setting is possible, what do you think should happen to 
 pie showData title Do you think [the Bowser's Castle respawn shortcut] should be enabled in worldwide rooms?
     "Yes" : 16
     "No" : 35
-    "Other": 6
+    "Other" : 6
 ```
 
 ```mermaid
 pie showData title If a setting is not possible, do you think [the Bowser's Castle respawn shortcut] should be enabled in personal rooms?
     "Yes" : 33
     "No" : 20
-    "Other": 4
+    "Other" : 4
 ```
 
 ```mermaid
 pie showData title If a setting is possible, what do you think should happen to [the Waluigi Stadium respawn shortcut] in personal rooms?
-    "Always on": 8
+    "Always on" : 8
     "A setting, on by default" : 19
     "A setting, off by default" : 26
-    "Always off": 2
-    "Other": 2
+    "Always off" : 2
+    "Other" : 2
+```
+
+## Item spy in team mode
+
+```mermaid
+pie showData title Do you think team mode should have item spy in worldwide rooms?
+    "Yes" : 33
+    "No" : 13
+    "Question unclear" : 3
+    "Other" : 2
+```
+
+```mermaid
+pie showData title If a setting is not possible, do you think team mode should have item spy in personal rooms?
+    "Yes" : 33
+    "No" : 11
+    "Question unclear" : 1
+    "Other" : 4
+```
+
+```mermaid
+pie showData title If a setting is possible, how do you think item spy should be handled for team mode in personal rooms?
+    "Always on" : 4
+    "A setting, on by default" : 25
+    "A setting, off by default" : 18
+    "Always off" : 2
+    "Other" : 1
 ```
 
 ## Long room codes
@@ -105,7 +132,7 @@ pie showData title If a setting is possible, what do you think should happen to 
 pie showData title Do you think long room codes are a useful feature?
     "Yes" : 19
     "No" : 24
-    "Other": 6
+    "Other" : 6
 ```
 
 ## Custom tracks
@@ -114,5 +141,5 @@ pie showData title Do you think long room codes are a useful feature?
 pie showData title Do you think DDD should ship with a set of custom tracks?
     "Yes" : 38
     "No" : 13
-    "Other": 4
+    "Other" : 4
 ```
