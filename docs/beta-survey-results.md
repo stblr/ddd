@@ -26,3 +26,55 @@ pie showData title If a setting is possible, what do you think should happen to 
     "Always off": 4
     "I don't know what Z-tech is" : 2
 ```
+
+## Respawn shortcuts
+
+### Waluigi Stadium
+
+```mermaid
+pie showData title Do you think [the Waluigi Stadium respawn shortcut] should be enabled in worldwide rooms?
+    "Yes" : 28
+    "No" : 25
+    "Other": 4
+```
+
+```mermaid
+pie showData title If a setting is not possible, do you think [the Waluigi Stadium respawn shortcut] should be enabled in personal rooms?
+    "Yes" : 41
+    "No" : 15
+    "Other": 1
+```
+
+```mermaid
+pie showData title If a setting is possible, what do you think should happen to [the Waluigi Stadium respawn shortcut] in personal rooms?
+    "Always on": 8
+    "A setting, on by default" : 20
+    "A setting, off by default" : 25
+    "Always off": 2
+    "Other": 2
+```
+
+### Bowser's Castle
+
+```mermaid
+pie showData title Do you think [the Bowser's Castle respawn shortcut] should be enabled in worldwide rooms?
+    "Yes" : 16
+    "No" : 35
+    "Other": 6
+```
+
+```mermaid
+pie showData title If a setting is not possible, do you think [the Bowser's Castle respawn shortcut] should be enabled in personal rooms?
+    "Yes" : 33
+    "No" : 20
+    "Other": 4
+```
+
+```mermaid
+pie showData title If a setting is possible, what do you think should happen to [the Waluigi Stadium respawn shortcut] in personal rooms?
+    "Always on": 8
+    "A setting, on by default" : 19
+    "A setting, off by default" : 26
+    "Always off": 2
+    "Other": 2
+```
