@@ -91,7 +91,7 @@ pie showData title If a setting is not possible, do you think [the Bowser's Cast
 ```
 
 ```mermaid
-pie showData title If a setting is possible, what do you think should happen to [the Waluigi Stadium respawn shortcut] in personal rooms?
+pie showData title If a setting is possible, what do you think should happen to [the Bowser's Castle respawn shortcut] in personal rooms?
     "Always on" : 8
     "A setting, on by default" : 19
     "A setting, off by default" : 26
