@@ -1,6 +1,27 @@
 # Beta survey results
 
+The Double Dash Deluxe beta survey ran from November 30th to December 9th 2026 to gather feedback, help with certain gameplay decisions and serve as a baseline for the next development steps.
+
 ## Participants
+
+58 people participated, including 11 anonymous answers.
+
+More than half the respondents describe themselves as online players or casual players and almost half as competitive players. Then come Time Trials players, offline VS/battle players, LAN players and content creators. Then come content creators, modders, artists, developers, CT creators and finally several unique answers.
+
+```mermaid
+---
+config:
+    xyChart:
+        showDataLabel: true
+        showDataLabelOutsideBar: true
+---
+xychart
+    title "How would you describe yourself?"
+    x-axis ["An online player", "A casual player"]
+    bar [40, 35]
+```
+
+55 have played DDD, 2 plan to play and 1 is watching a friend play.
 
 ```mermaid
 pie showData title Have you played Double Dash Deluxe?
