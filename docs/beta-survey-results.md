@@ -14,6 +14,9 @@ config:
     xyChart:
         showDataLabel: true
         showDataLabelOutsideBar: true
+    themeVariables:
+        xyChart:
+            backgroundColor: transparent
 ---
 xychart horizontal
     title "How would you describe yourself?"
