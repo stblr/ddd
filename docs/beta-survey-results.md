@@ -15,10 +15,10 @@ config:
         showDataLabel: true
         showDataLabelOutsideBar: true
 ---
-xychart
+xychart horizontal
     title "How would you describe yourself?"
-    x-axis ["An online player", "A casual player"]
-    bar [40, 35]
+    x-axis ["An online player", "A casual player", "A competitive player", "A Time Trials player", "An offline VS/battle player", "A LAN player", "A content creator", "A modder", "An artist", "A developer", "A custom track creator", "Other"]
+    bar [40, 35, 28, 18, 14, 13, 13, 8, 8, 5, 3]
 ```
 
 55 have played DDD, 2 plan to play and 1 is watching a friend play.
