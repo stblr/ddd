@@ -18,6 +18,7 @@ config:
 xychart horizontal
     title "How would you describe yourself?"
     x-axis ["An online player", "A casual player", "A competitive player", "A Time Trials player", "An offline VS/battle player", "A LAN player", "A content creator", "A modder", "An artist", "A developer", "A custom track creator", "Other"]
+    y-axis 0 --> 58
     bar [40, 35, 28, 18, 14, 13, 13, 8, 8, 5, 3, 8]
 ```
 
