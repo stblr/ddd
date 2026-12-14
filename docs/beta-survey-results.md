@@ -34,15 +34,25 @@ pie showData title Have you played Double Dash Deluxe?
     "Not yet" : 2
 ```
 
+## DDD strengths and weaknesses
+
 ## Features
 
 ```mermaid
-pie showData title What planned feature(s) are you most looking forward to?
-    "Battle mode" : 15
-    "MMR" : 12
-    "Music volume setting" : 2
-    "Sound effect replacement" : 2
-    "Other" : 17
+---
+config:
+    xyChart:
+        showDataLabel: true
+        showDataLabelOutsideBar: true
+    themeVariables:
+        xyChart:
+            backgroundColor: transparent
+---
+xychart horizontal
+    title "What planned feature(s) are you most looking forward to?"
+    x-axis ["Battle mode", "MMR", "Music volume setting", "Sound effect replacement", "Other"]
+    y-axis 0 --> 58
+    bar [15, 12, 2, 2, 17]
 ```
 
 ## Z-tech
