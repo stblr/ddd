@@ -36,6 +36,10 @@ pie showData title Have you played Double Dash Deluxe?
 
 ## DDD strengths and weaknesses
 
+### "What do you think DDD does better than other online mods or games?"
+
+### "What do you think other online mods or games do better than DDD?"
+
 ## Features
 
 ```mermaid
