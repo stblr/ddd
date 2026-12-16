@@ -40,6 +40,23 @@ pie showData title Have you played Double Dash Deluxe?
 
 ### "What do you think other online mods or games do better than DDD?"
 
+* Here a recurring (10) theme is the bugs, sometimes insufficient fail-safes, and things not being as polished as other software yet (for instance the title screen). Some people have noted jankiness with the online mode and with the spectator mode. Some answers note that some of these downsides are to be expected because it's still a beta.
+* Several (7) respondents have noted that other games or mods have better support for custom content like tracks, characters, skins, music and "cheats".
+* 4 people would like to see (many) more options.
+* There were 4 comments about the lack of specific features like MMR, in-game updater, a music volume setting, self-hosting, better communication between players or even more button presses needed to get into an online race compared to traditional netplay.
+* Then, 2 answers noted the current inactive (or purposely not progressing) player handling in DDD as a weak point.
+* Finally, 2 people mentioned matchmaking, notably that there is no option to select a room and the lack of activity at certain times of the day.
+
+#### Next steps
+
+* A lot of tickets are open to go over all known bugs. For spectator mode in particular, the whole catch-up feature might be removed since it's quite buggy. The inactivity logic will likely be reworked as well.
+* Support for sound replacement and custom tracks in time trials are now higher priority tasks.
+* There are few more planned options (music volume notably) but it would be interesting to know if there are extra requests.
+* An experimental MMR system was introduced in 1.0-beta.76.
+* The in-game updater currently only works on console. Dolphin support is a long-term goal but would also need changes on Dolphin's side for proper support.
+* The DDD server will eventually be packaged and documented for LAN mode usage.
+* More community feedback would be needed before considering replacing matchmaking with a room selection UI.
+
 ## Features
 
 ```mermaid
