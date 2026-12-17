@@ -31,6 +31,8 @@ public:
     void pushItemEvent(u32 kartIndex, const ItemEvent &itemEvent);
     const ItemEvent *itemEvent(u32 kartIndex) const;
     void popItemEvent(u32 kartIndex);
+    void setBattleState(u32 kartIndex, u8 battleState);
+    u8 battleState(u32 kartIndex);
     void calcBefore();
     void calcAfter();
     void read();
@@ -62,6 +64,8 @@ private:
         Array<u8, KartCharacterCount> itemIDs;
         u8 itemEventCounter;
         Ring<ItemEvent, MaxItemEventCount> itemEvents;
+        u16 battleCounter;
+        Optional<u8> battleState;
     };
 
     struct PointComparator {

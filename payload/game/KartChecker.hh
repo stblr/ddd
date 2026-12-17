@@ -1,5 +1,6 @@
 #pragma once
 
+#include "game/KartInfo.hh"
 #include "game/RaceTime.hh"
 
 #include <payload/Replace.hh>
@@ -19,16 +20,20 @@ public:
     REPLACE void checkLap(bool raceEnd);
 
 private:
+    void REPLACED(setColor)(const KartInfo &kartInfo);
+    REPLACE void setColor(const KartInfo &kartInfo);
     void forceRaceEnd();
 
     u16 : 15;
     bool m_checkLap : 1;
-    u8 _02[0x0c - 0x02];
+    u16 m_kartIndex;
+    u8 _04[0x0c - 0x04];
     u32 m_lapCount;
     u8 _10[0x14 - 0x10];
     RaceTime *m_lapTimes;
     RaceTime *m_lapTotalTimes;
-    u8 _1c[0x28 - 0x1c];
+    u32 m_color;
+    u8 _20[0x28 - 0x20];
     bool m_lapRenewal;
     bool m_raceEnd;
     u8 _2a[0x2c - 0x2a];

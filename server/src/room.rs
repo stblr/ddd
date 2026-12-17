@@ -707,6 +707,9 @@ impl Room {
                 anyhow::ensure!(item_event.event_stick_y >= MIN_STICK_Y);
                 anyhow::ensure!(item_event.event_stick_y <= MAX_STICK_Y);
             }
+            let client_battle_counter = client_kart.battle_counter;
+            let kart_battle_counter = kart.map_or(0, |kart| kart.battle_counter);
+            anyhow::ensure!(client_battle_counter >= kart_battle_counter);
             anyhow::ensure!((client_kart.rank as usize) < self.karts.len());
             let client_lap = client_kart.lap;
             anyhow::ensure!(client_lap <= MAX_LAP_COUNT);
@@ -833,8 +836,8 @@ impl Room {
                 hit_counter: 0,
                 hit_kind: 0,
                 hit_kart: 0,
-                battle_counter: 0,
-                battle_state: 0,
+                battle_counter: client_kart.battle_counter,
+                battle_state: client_kart.battle_state,
                 lap: client_kart.lap,
                 time: client_kart.time,
             });

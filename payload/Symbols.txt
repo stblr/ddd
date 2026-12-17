@@ -522,6 +522,7 @@
 80184234 GetKartWeight__8KartInfoFUl
 801842a0 GetDriverWeight__8KartInfoFUl
 801842c4 GetDefaultKartID__8KartInfoFUl
+80184928 setColor__11KartCheckerFRC8KartInfo
 80185338 checkLap__11KartCheckerFb
 80185928 forceRaceEnd__11KartCheckerFv
 80188344 checkRank__7RaceMgrFv
@@ -728,6 +729,7 @@
 802bc998 doTandemItemRelease__8KartItemFv
 802bd478 doHorn__9KartSoundFv
 802c5e14 checkBodyHit__9KartCheckCFUlUl
+802c857c doDecBalloon__9KartCrashFv
 
 80333a20 __ptmf_null
 
