@@ -18,6 +18,8 @@ public:
     s32 rank() const;
     void REPLACED(checkLap)(bool raceEnd);
     REPLACE void checkLap(bool raceEnd);
+    void REPLACED(decBalloon)();
+    REPLACE void decBalloon();
 
 private:
     void REPLACED(setColor)(const KartInfo &kartInfo);
@@ -41,6 +43,8 @@ private:
     u8 _30[0x84 - 0x30];
     RaceTime m_totalTime;
     s32 m_rank;
-    u8 _8c[0xc0 - 0x8c];
+    u8 _8c[0x8e - 0x8c];
+    u16 m_balloonCooldown;
+    u8 _90[0xc0 - 0x90];
 };
 size_assert(KartChecker, 0xc0);

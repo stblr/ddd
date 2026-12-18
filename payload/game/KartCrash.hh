@@ -1,6 +1,7 @@
 #pragma once
 
-#include "game/KartBody.hh"
+#include <payload/Replace.hh>
+#include <portable/Types.hh>
 
 class KartCrash {
 public:
@@ -8,7 +9,7 @@ public:
     REPLACE void doDecBalloon();
 
 private:
-    KartBody *m_body;
+    class KartBody *m_body;
     u8 _04[0x14 - 0x04];
 };
 size_assert(KartCrash, 0x14);

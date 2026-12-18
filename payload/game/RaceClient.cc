@@ -128,11 +128,18 @@ void RaceClient::popItemEvent(u32 kartIndex) {
     m_kartDiffs[kartIndex].itemEvents.popBack();
 }
 
-void RaceClient::setBattleState(u32 kartIndex, u8 battleState) {
+void RaceClient::pushBattleState(u32 kartIndex, u8 battleState) {
     const OnlineInfo &onlineInfo = OnlineInfo::Instance();
     u32 kartLocalIndex = onlineInfo.m_kartLocalIndices[kartIndex];
     m_writeInfo.karts[kartLocalIndex].battleCounter++;
     m_writeInfo.karts[kartLocalIndex].battleState = battleState;
+}
+
+Optional<u8> RaceClient::popBattleState(u32 kartIndex) {
+    KartDiff &kartDiff = m_kartDiffs[kartIndex];
+    Optional<u8> battleState = kartDiff.battleState;
+    kartDiff.battleState.reset();
+    return battleState;
 }
 
 void RaceClient::calcBefore() {
@@ -296,6 +303,7 @@ RaceClient::RaceClient()
         m_kartDiffs[i].itemFrames.fill(MinClientFrame);
         m_kartDiffs[i].itemIDs.fill(ItemID::None);
         m_kartDiffs[i].itemEventCounter = 0;
+        m_kartDiffs[i].battleCounter = 0;
     }
     const OnlineInfo &onlineInfo = OnlineInfo::Instance();
     m_writeInfo.matchIndex = onlineInfo.m_matchIndex;
@@ -417,6 +425,7 @@ bool RaceClient::clientStateRace(const ClientStateRaceReadInfo &readInfo) {
             kartDiff.itemEventCounter++;
         }
         if (kart.battleCounter > kartDiff.battleCounter && !kartDiff.battleState) {
+            kartDiff.battleCounter = kart.battleCounter;
             kartDiff.battleState = kart.battleState;
         }
         Ring<KartState, 30> &kartStates = m_kartStates[i];

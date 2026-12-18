@@ -4,6 +4,10 @@ KartGame *KartBody::getGame() const {
     return m_game;
 }
 
+KartCrash *KartBody::getCrash() const {
+    return m_crash;
+}
+
 bool KartBody::isChange() const {
     return m_isChange;
 }

@@ -1,18 +1,36 @@
 #include "KartGame.hh"
 
 #include "game/KartCtrl.hh"
+#include "game/RaceClient.hh"
+#include "game/RaceInfo.hh"
+#include "game/RaceMgr.hh"
 #include "game/SystemRecord.hh"
 
 void KartGame::doStatus() {
     REPLACED(doStatus)();
+
+    RaceClient *raceClient = RaceClient::Instance();
+    u32 index = m_body->getIndex();
+    KartCtrl *kartCtrl = KartCtrl::Instance();
+    if (raceClient) {
+        Optional<u8> otherIndex = raceClient->popBattleState(index);
+        if (otherIndex) {
+            u32 kartCount = RaceInfo::Instance().getKartCount();
+            if (*otherIndex < kartCount) {
+                RaceMgr::Instance()->REPLACED(robRivalOfBalloon)(*otherIndex, index);
+            } else {
+                KartBody *kartBody = kartCtrl->getKartBody(index);
+                KartCrash *kartCrash = kartBody->getCrash();
+                kartCrash->REPLACED(doDecBalloon)();
+            }
+        }
+    }
 
     u32 gameStatus = m_body->getGameStatus();
     if (!(gameStatus & 0x4) || gameStatus & 0x8) {
         return;
     }
 
-    KartCtrl *kartCtrl = KartCtrl::Instance();
-    u32 index = m_body->getIndex();
     KartGamePad *kartGamePad = kartCtrl->getDriveCont(index);
     s16 padPort = kartGamePad->padPort();
     if (padPort < 0) {

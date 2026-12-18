@@ -59,3 +59,11 @@ void KartChecker::checkLap(bool raceEnd) {
         forceRaceEnd();
     }
 }
+
+void KartChecker::decBalloon() {
+    if (SequenceInfo::Instance().m_isOnline) {
+        m_balloonCooldown = 0;
+    }
+
+    REPLACED(decBalloon)();
+}

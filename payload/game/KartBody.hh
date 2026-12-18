@@ -1,5 +1,6 @@
 #pragma once
 
+#include "game/KartCrash.hh"
 #include "game/KartGame.hh"
 
 #include <jsystem/TVec3.hh>
@@ -9,13 +10,16 @@ public:
     KartBody();
 
     KartGame *getGame() const;
+    KartCrash *getCrash() const;
     bool isChange() const;
     u32 getGameStatus() const;
     u8 getDriver() const;
     u8 getIndex() const;
 
 private:
-    u8 _000[0x0f0 - 0x000];
+    u8 _000[0x0dc - 0x000];
+    KartCrash *m_crash;
+    u8 _0e0[0x0f0 - 0x0e0];
     KartGame *m_game;
     u8 _0f4[0x110 - 0x0f4];
 

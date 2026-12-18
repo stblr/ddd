@@ -36,6 +36,8 @@ public:
     void calcRace();
     void calcRace(s32 adjustment);
     void updateRace();
+    void REPLACED(robRivalOfBalloon)(u32 dst, u32 src);
+    REPLACE void robRivalOfBalloon(u32 dst, u32 src);
 
     static RaceMgr *Instance();
 

@@ -3,6 +3,8 @@
 #include "game/ItemObjMgr.hh"
 #include "game/J2DManager.hh"
 #include "game/MotorManager.hh"
+#include "game/OnlineInfo.hh"
+#include "game/RaceClient.hh"
 #include "game/SequenceInfo.hh"
 
 void RaceMgr::setup() {
@@ -72,6 +74,18 @@ void RaceMgr::calcRace(s32 adjustment) {
     checkRank();
     if (adjustment <= 0) {
         m_loopFrame++;
+    }
+}
+
+void RaceMgr::robRivalOfBalloon(u32 dst, u32 src) {
+    RaceClient *raceClient = RaceClient::Instance();
+    if (!raceClient) {
+        REPLACED(robRivalOfBalloon)(dst, src);
+        return;
+    }
+
+    if (OnlineInfo::Instance().m_karts[src].local) {
+        raceClient->pushBattleState(src, dst);
     }
 }
 
