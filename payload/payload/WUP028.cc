@@ -17,14 +17,17 @@ void WUP028::Init() {
 
 bool WUP028::Probe(s32 chan) {
     if (!s_instance || !s_instance->m_device) {
+        DEBUG("No device");
         return false;
     }
 
     if (s_instance->m_readBuffer[0] != 0x21) {
+        DEBUG("Bad magic %02x", s_instance->m_readBuffer[0]);
         return false;
     }
 
     u8 *data = s_instance->m_readBuffer.values() + 1 + chan * 9;
+    DEBUG("%02x", data[0]);
     return data[0] & 1 << 5 || data[0] & 1 << 4;
 }
 
@@ -35,16 +38,19 @@ u32 WUP028::Read(PADStatus *status) {
     u32 rumbleSupported = 0;
 
     if (!s_instance || !s_instance->m_device) {
+        DEBUG("No device");
         return rumbleSupported;
     }
 
     if (s_instance->m_readBuffer[0] != 0x21) {
+        DEBUG("Bad magic %02x", s_instance->m_readBuffer[0]);
         return rumbleSupported;
     }
 
     Lock<NoInterrupts> lock;
     for (u32 i = 0; i < 4; i++) {
         u8 *data = s_instance->m_readBuffer.values() + 1 + i * 9;
+        DEBUG("%02x", data[0]);
         if (data[0] & 1 << 4) {
             rumbleSupported |= 1 << (31 - i);
         } else if (!(data[0] & 1 << 5)) {

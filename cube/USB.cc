@@ -186,8 +186,8 @@ bool USB::VENResource::setAlternateSetting(u32 id, u8 alternateSetting) {
     Bytes::WriteBE<u8>(m_buffer, 0x8, alternateSetting);
     s32 result = ioctl(Ioctl::SetAlternateSetting, m_buffer, 0x20, nullptr, 0);
     if (result < 0) {
-        INFO("Failed to set alternate setting %u for device %u with error %d", alternateSetting,
-                id, result);
+        INFO("Failed to set alternate setting %u for device %u with error %d", alternateSetting, id,
+                result);
     }
     return result >= 0;
 }
