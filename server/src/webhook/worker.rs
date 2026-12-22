@@ -12,12 +12,13 @@ use crate::http;
 use crate::result_ext::ResultExt;
 use crate::storage;
 use crate::util;
+use crate::webhook::message::Message;
 use crate::webhook::race::Race;
 
 pub struct Worker {
     config: SharedConfig,
     courses: SharedCourses,
-    race_receiver: Receiver<storage::Race>,
+    message_receiver: Receiver<Message>,
     buf: Vec<u8>,
     agent: Agent,
 }
@@ -26,21 +27,23 @@ impl Worker {
     pub fn new(
         config: SharedConfig,
         courses: SharedCourses,
-        race_receiver: Receiver<storage::Race>,
+        message_receiver: Receiver<Message>,
     ) -> Self {
-        Self { config, courses, race_receiver, buf: vec![], agent: http::agent() }
+        Self { config, courses, message_receiver, buf: vec![], agent: http::agent() }
     }
 
     pub fn run(mut self) -> ! {
         let mut config = Cache::new(self.config.clone());
         let mut courses = Cache::new(self.courses.clone());
         loop {
-            let mut race = self.race_receiver.recv().unwrap();
+            let mut message = self.message_receiver.recv().unwrap();
 
             let config = config.load();
             let courses = courses.load();
 
-            self.send_race(config, courses, &mut race).log_err();
+            if let Message::Race(race) = &mut message {
+                self.send_race(config, courses, race).log_err();
+            }
         }
     }
 
