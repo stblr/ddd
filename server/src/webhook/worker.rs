@@ -3,17 +3,18 @@ use std::time::Duration;
 
 use anyhow::Result;
 use arc_swap::Cache;
+use serde::Serialize;
 use ureq::Agent;
 use ureq::http::HeaderValue;
 
 use crate::config::{Config, SharedConfig};
-use crate::courses::{Courses, SharedCourses};
+use crate::courses::SharedCourses;
 use crate::http;
 use crate::result_ext::ResultExt;
-use crate::storage;
 use crate::util;
 use crate::webhook::message::Message;
 use crate::webhook::race::Race;
+use crate::webhook::rooms::Rooms;
 
 pub struct Worker {
     config: SharedConfig,
@@ -41,21 +42,22 @@ impl Worker {
             let config = config.load();
             let courses = courses.load();
 
-            if let Message::Race(race) = &mut message {
-                self.send_race(config, courses, race).log_err();
+            match &mut message {
+                Message::Race(race) => {
+                    let race = Race::new(courses, &config.name, &config.url, race);
+                    self.send(config, &race).log_err();
+                }
+                Message::Stats(stats) => {
+                    let rooms = Rooms::new(&config.name, &config.url, stats);
+                    self.send(config, &rooms).log_err();
+                }
             }
         }
     }
 
-    fn send_race(
-        &mut self,
-        config: &Config,
-        courses: &Courses,
-        race: &mut storage::Race,
-    ) -> Result<()> {
+    fn send(&mut self, config: &Config, x: &impl Serialize) -> Result<()> {
         self.buf.clear();
-        let race = Race::new(courses, &config.name, &config.url, race);
-        serde_json::to_writer(&mut self.buf, &race)?;
+        serde_json::to_writer(&mut self.buf, x)?;
 
         let Some(webhook) = &config.discord_webhook else { return Ok(()) };
         util::retry(5, Duration::from_secs(1), || {
