@@ -14,6 +14,9 @@ private:
     First();
 };
 
+const size_t OneVariantMinSize = 2;
+const size_t OneVariantMaxSize = 2;
+
 template <typename D>
 class OneVariantReader {
 public:

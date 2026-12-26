@@ -2,6 +2,9 @@
 
 #include <portable/Bytes.hh>
 
+const size_t TwoFieldsMinSize = 12;
+const size_t TwoFieldsMaxSize = 12;
+
 template <typename D>
 class TwoFieldsReader {
 public:

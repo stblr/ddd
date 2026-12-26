@@ -14,6 +14,9 @@ private:
     First();
 };
 
+const size_t OneFieldMinSize = 1;
+const size_t OneFieldMaxSize = 1;
+
 template <typename D>
 class OneFieldReader {
 public:

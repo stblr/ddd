@@ -90,6 +90,9 @@ impl<L: FieldList> ComplexDataType for StructType<L> {
     fn hh(&self) -> String {
         format!(
             concat!(
+                "const size_t {}MinSize = {};\n",
+                "const size_t {}MaxSize = {};\n",
+                "\n",
                 "template <typename D>\n",
                 "class {}Reader {{\n",
                 "public:\n",
@@ -143,6 +146,10 @@ impl<L: FieldList> ComplexDataType for StructType<L> {
                 "    {}Writer() {{}}\n",
                 "}};\n",
             ),
+            self.name,
+            ComplexDataType::min_len(self),
+            self.name,
+            ComplexDataType::max_len(self),
             self.name,
             self.list.hh_is_valid(),
             self.list.hh_read(),

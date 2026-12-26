@@ -2,6 +2,9 @@
 
 #include <portable/Bytes.hh>
 
+const size_t TwoVariantsMinSize = 1;
+const size_t TwoVariantsMaxSize = 14;
+
 template <typename D>
 class TwoVariantsReader {
 public:
