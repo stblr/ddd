@@ -94,7 +94,7 @@ private:
     Replay *m_replay;
     u32 m_clientIndex;
     u32 m_playerIndex;
-    Array<u8, 4 * 1024> m_stack;
+    Array<u8, 8 * 1024> m_stack;
     OSThread m_thread;
 
     static CubeReplayManager *s_instance;
