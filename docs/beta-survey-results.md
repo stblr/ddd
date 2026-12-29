@@ -38,6 +38,19 @@ pie showData title Have you played Double Dash Deluxe?
 
 ### "What do you think DDD does better than other online mods or games?"
 
+* As many as 22 answers mentioned the ease of setup / use / nagivation / update.
+    * Out of which, 7 listed cross-platform and console support and 4 liked the GUI in particular.
+* 18 people praised the smooth online gameplay without input delay and with few disconnections.
+* 10 respondents liked the custom content support.
+* There were also 7 comments mentioning staff helpfulness, listening to feedback, transparent development and the active community.
+* 7 answers supported the AI-free development process.
+* 3 comments mentioned specific features and how everything (mostly) fits together.
+* 3 people simply stated they were happy to see a Double Dash online mod and how it matches the base game.
+
+#### Next steps
+
+There isn't much here except continuing on the same track for all of these points and further improving some of them.
+
 ### "What do you think other online mods or games do better than DDD?"
 
 * Here a recurring (10) theme is the bugs, sometimes insufficient fail-safes, and things not being as polished as other software yet (for instance the title screen). Some people have noted jankiness with the online mode and with the spectator mode. Some answers note that some of these downsides are to be expected because it's still a beta.
@@ -55,7 +68,25 @@ pie showData title Have you played Double Dash Deluxe?
 * The in-game updater currently only works on console. Dolphin support is a long-term goal but would also need changes on Dolphin's side for proper support.
 * The DDD server will eventually be packaged and documented for LAN mode usage.
 * There are few more planned options (music volume notably) but it would be interesting to know if there are extra requests.
-* More community feedback would be needed before considering replacing matchmaking with a room selection UI.
+* A room selection UI or another change to matchmaking is being considered to better handle the case where there is an 8P room ongoing and players would rather try to join it rather than create a smaller parallel room.
+
+### What do you think DDD could do better?
+
+* There were 13 answers about specific features which can't all be listed in this summary but will be looked at individually and 9 more general ones like better polish, stability, fewer bugs and so on.
+* Another common (10) request is to improve some parts of the UI, either to make it less janky and/or more intuitive, give more information to the user and add QoL features.
+* Then a common (8) complaint is with the items online, either hitting people not being accurate while the animation still plays and held items not being synchronized over the network.
+* 6 people asked for an MMR system to be added.
+* 4 respondents would like to see online battle mode support.
+* There was some (3) support for advertising DDD more so that it can reach more players.
+
+#### Next steps
+
+* Tickets are open for most of the requested features, but with varying priority levels.
+* In particular, the item ones will likely be investigated first.
+* An experimental MMR system was introduced in 1.0-beta.76.
+* Initial Balloon Battle support online was added as part of 1.0-beta.87. Other battle modes are high-priority.
+* There are no major plans for advertising at the moment but more specific suggestions would be welcome.
+* Support for custom tracks offline is only provided through split-screen VS/battle but Time Trials support is planned before 1.0.
 
 ## Features
 
